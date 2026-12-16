@@ -3,105 +3,210 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}감정공유 커뮤니티 - EmotLink{% endblock %}</title>
+    <title>{% block title %}EmotLink{% endblock %}</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Pretendard Variable"', 'Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#F8FAFC',
+                        accent: {
+                            DEFAULT: '#6366F1',
+                            hover: '#4F46E5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/shadcn.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
     {% block extra_head %}{% endblock %}
+    {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased">
-    <!-- Header -->
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center">
-                        <i class="fas fa-link text-white text-lg"></i>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased min-h-screen">
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/20 backdrop-blur-[1px] z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+        <!-- Left Slim Sidebar -->
+        <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-white border-r border-[#E2E8F0] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+            <!-- Brand -->
+            <div class="h-14 px-5 flex items-center justify-between border-b border-[#E2E8F0] shrink-0">
+                <a href="{% if current_user and (current_user.role == 'linker' or current_user.account_type == 1) %}/emoters{% else %}/{% endif %}" class="flex items-center gap-2.5 group">
+                    <div class="w-7 h-7 rounded-lg bg-[#6366F1] flex items-center justify-center text-white shrink-0">
+                        <i data-lucide="link-2" class="w-4 h-4"></i>
                     </div>
-                    <div>
-                        <h1 class="text-2xl font-bold text-gray-800">
-                            EmotLink
-                        </h1>
-                        <p class="text-sm text-gray-500">감정을 연결하는 공간</p>
+                    <div class="leading-none">
+                        <span class="text-sm font-semibold tracking-tight text-slate-900">EmotLink</span>
                     </div>
-                </div>
-                <div class="text-right">
-                    <div class="flex items-center justify-end space-x-4">
-                        {% if current_user %}
-                            <div class="text-sm">
-                                <span id="current-user-name" class="font-semibold text-indigo-600">{{ current_user.name }}</span>님, 환영합니다!
-                            </div>
-                            <a href="/logout" class="inline-flex items-center px-3 py-1.5 bg-gray-200 text-gray-700 text-xs font-medium rounded-lg hover:bg-gray-300 transition-colors" title="로그아웃">
-                                <i class="fas fa-sign-out-alt"></i>
-                            </a>
-                        {% else %}
-                            <a href="/login" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
-                                <i class="fas fa-sign-in-alt mr-2"></i>
-                                로그인
-                            </a>
-                        {% endif %}
-                    </div>
-                    {% if current_user and current_user.role == "admin" %}
-                        <div class="text-xs text-red-500 font-semibold mt-1">관리자 모드</div>
+                </a>
+                <button id="sidebar-close-btn" type="button" class="lg:hidden p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" aria-label="사이드바 닫기">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" aria-label="주 메뉴">
+                <div class="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                    {% if current_user and (current_user.role == 'linker' or current_user.account_type == 1) %}
+                        Linker Workspace
+                    {% else %}
+                        Workspace
                     {% endif %}
                 </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- Navigation -->
-    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex space-x-0">
                 {% if current_user and (current_user.role == 'linker' or current_user.account_type == 1) %}
-                    <a href="/emoters" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/emoters' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-users mr-2"></i>
-                        <span class="hidden sm:inline">Emoter보기</span>
+                    {% set p = request.url.path %}
+                    <a href="/emoters"
+                       class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/emoters' or p.startswith('/emoters/') %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                        <i data-lucide="users" class="w-4 h-4 {% if p == '/emoters' or p.startswith('/emoters/') %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                        <span>Emoter 관리</span>
                     </a>
-                    <a href="/settings" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/settings' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-cog mr-2"></i>
-                        <span class="hidden sm:inline">설정</span>
+                    <a href="/settings"
+                       class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/settings' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                        <i data-lucide="settings" class="w-4 h-4 {% if p == '/settings' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                        <span>설정</span>
                     </a>
                 {% else %}
-                    <a href="/" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-home mr-2"></i>
-                        <span class="hidden sm:inline">홈</span>
+                    {% set p = request.url.path %}
+                    <a href="/"
+                       class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 {% if p == '/' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                        <span>대시보드</span>
                     </a>
-                    <a href="/write" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/write' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-edit mr-2"></i>
-                        <span class="hidden sm:inline">일기만들기</span>
+                    <a href="/write"
+                       class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/write' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                        <i data-lucide="pen-line" class="w-4 h-4 {% if p == '/write' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                        <span>일기 작성</span>
                     </a>
-                    <a href="/view" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/view' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-book-open mr-2"></i>
-                        <span class="hidden sm:inline">일기보기</span>
+                    <a href="/view"
+                       class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/view' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                        <i data-lucide="book-open" class="w-4 h-4 {% if p == '/view' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                        <span>일기 기록</span>
                     </a>
-                    <a href="/links/requests" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/links/requests' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-user-plus mr-2"></i>
-                        <span class="hidden sm:inline">link 생성</span>
+                    <a href="/links/requests"
+                       class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/links/requests' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                        <i data-lucide="user-plus" class="w-4 h-4 {% if p == '/links/requests' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                        <span>Link 관리</span>
                     </a>
-                    <a href="/settings" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100 hover:text-indigo-600 transition-colors {% if request.url.path == '/settings' %}text-indigo-600 font-semibold border-b-2 border-indigo-500{% endif %}">
-                        <i class="fas fa-cog mr-2"></i>
-                        <span class="hidden sm:inline">설정</span>
+
+                    <div class="pt-4 mt-4 border-t border-[#E2E8F0]">
+                        <div class="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-400">Account</div>
+                        <a href="/settings"
+                           class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/settings' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                            <i data-lucide="settings" class="w-4 h-4 {% if p == '/settings' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                            <span>설정</span>
+                        </a>
+                        {% if current_user and current_user.role == "admin" %}
+                        <a href="/admin"
+                           class="nav-item flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm transition-colors {% if p == '/admin' %}bg-slate-100 text-slate-900 font-medium{% else %}text-slate-600 hover:bg-slate-50 hover:text-slate-900{% endif %}">
+                            <i data-lucide="shield" class="w-4 h-4 {% if p == '/admin' %}text-[#6366F1]{% else %}text-slate-400{% endif %}"></i>
+                            <span>관리자</span>
+                        </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </nav>
+
+            <!-- User Footer -->
+            <div class="p-3 border-t border-[#E2E8F0] shrink-0">
+                {% if current_user %}
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 border border-[#E2E8F0] flex items-center justify-center text-xs font-semibold text-slate-700 shrink-0">
+                            {{ current_user.name[0]|upper if current_user.name else 'U' }}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium text-slate-900 truncate">
+                                <span id="current-user-name">{{ current_user.name }}</span>
+                            </div>
+                            <div class="text-xs text-slate-500 truncate">
+                                {% if current_user.role == "admin" %}
+                                    Admin
+                                {% elif current_user.role == 'linker' or current_user.account_type == 1 %}
+                                    EmotLinker
+                                {% else %}
+                                    Emoter
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/logout"
+                       class="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+                       title="로그아웃" aria-label="로그아웃">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
-                    {% if current_user and current_user.role == "admin" %}
-                    <a href="/admin" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors {% if request.url.path == '/admin' %}text-red-600 font-semibold border-b-2 border-red-500{% endif %}">
-                        <i class="fas fa-shield-alt mr-2"></i>
-                        <span class="hidden sm:inline">관리자</span>
-                    </a>
-                    {% endif %}
+                </div>
+                {% else %}
+                <a href="/login"
+                   class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    <span>로그인</span>
+                </a>
                 {% endif %}
             </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="flex-1 flex flex-col min-w-0 lg:pl-60">
+            <!-- Mobile Top Bar -->
+            <header class="lg:hidden sticky top-0 z-30 h-14 bg-white/95 backdrop-blur border-b border-[#E2E8F0] px-4 flex items-center justify-between">
+                <button id="sidebar-open-btn" type="button" class="p-2 -ml-2 rounded-md text-slate-600 hover:bg-slate-100 transition-colors" aria-label="메뉴 열기">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-[#6366F1] flex items-center justify-center text-white">
+                        <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-900">EmotLink</span>
+                </div>
+                <div class="w-9"></div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                {% block content %}{% endblock %}
+            </main>
         </div>
-    </nav>
+    </div>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-8">
-        {% block content %}{% endblock %}
-    </main>
-
-    
-
-    {% block extra_js %}
     <script>
+        // Render Lucide icons
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        // Mobile sidebar drawer controls
+        (function() {
+            const sidebar = document.getElementById('app-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const openBtn = document.getElementById('sidebar-open-btn');
+            const closeBtn = document.getElementById('sidebar-close-btn');
+
+            function openSidebar() {
+                if (!sidebar || !backdrop) return;
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            }
+
+            function closeSidebar() {
+                if (!sidebar || !backdrop) return;
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+
+            if (openBtn) openBtn.addEventListener('click', openSidebar);
+            if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+            if (backdrop) backdrop.addEventListener('click', closeSidebar);
+        })();
+
+        // Preserve nav-item navigation behavior
         document.addEventListener('click', function(e) {
             const link = e.target.closest('a.nav-item');
             if (link && link.href) {
@@ -110,6 +215,6 @@
             }
         });
     </script>
-    {% endblock %}
+    {% block extra_js %}{% endblock %}
 </body>
-</html> 
+</html>

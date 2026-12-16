@@ -4,279 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>감정공유 게시판 - EmotLink</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'emotion-pink': '#fce7f3',
-                        'emotion-blue': '#dbeafe',
-                        'emotion-green': '#d1fae5',
-                        'emotion-yellow': '#fef3c7',
-                        'emotion-purple': '#e9d5ff',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/static/shadcn.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-gradient-to-br from-pink-50 to-purple-50 min-h-screen">
+<body class="bg-[#F8FAFC] text-slate-900 antialiased min-h-screen flex flex-col">
     <!-- Header -->
-    <header class="bg-white shadow-sm border-b border-pink-100">
-        <div class="max-w-6xl mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
-                        <i class="fas fa-heart text-white text-lg"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                            감정공유 게시판
-                        </h1>
-                        <p class="text-sm text-gray-500">모두와 함께 나누는 감정 이야기</p>
-                    </div>
+    <header class="bg-white border-b border-[#E2E8F0]">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-[#6366F1] flex items-center justify-center text-white">
+                    <i data-lucide="link-2" class="w-4 h-4"></i>
                 </div>
-                <div class="text-right">
-                    <div class="text-sm text-gray-500">{{ today }}</div>
-                    <div class="text-xs text-gray-400">총 {{ total_entries }}개의 이야기</div>
-                </div>
+                <span class="text-sm font-semibold tracking-tight text-slate-900">EmotLink</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-xs text-slate-500">감정공유 게시판</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-slate-500 tabular-nums">
+                <span>{{ today }}</span>
+                <span class="hidden sm:inline text-slate-300">|</span>
+                <span class="hidden sm:inline">총 <strong class="font-semibold text-slate-900">{{ total_entries }}</strong>건</span>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-6 py-8">
-        <!-- Welcome Section -->
-        <div class="text-center mb-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-3">
-                오늘 당신의 감정을 공유해보세요
-            </h2>
-            <p class="text-gray-600 text-lg">
-                당신의 이야기가 다른 사람에게 위로와 공감이 될 수 있어요 ✨
-            </p>
+    <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8 space-y-6">
+        <!-- Page Header -->
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">감정공유 게시판</h1>
+            <p class="text-xs text-slate-500 mt-1">오늘 느낀 감정과 이야기를 간단하게 남겨보세요.</p>
         </div>
 
         <!-- Writing Form -->
-        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
-            <h3 class="text-xl font-semibold text-gray-800 mb-6 text-center">
-                <i class="fas fa-edit mr-2 text-pink-500"></i>
-                새로운 이야기 작성하기
-            </h3>
-            <form action="/save-diary" method="post" id="diaryForm" class="space-y-6">
-                <!-- Author Name -->
-                <div>
-                    <label for="author" class="block text-lg font-semibold text-gray-700 mb-3">
-                        <i class="fas fa-user mr-2 text-pink-500"></i>
-                        작성자 (닉네임)
-                    </label>
-                    <input type="text" id="author" name="author" required
-                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all duration-300"
-                           placeholder="닉네임을 입력해주세요 (예: 하늘별, 꽃사랑 등)">
-                </div>
-
-                <!-- Emotion Selection -->
-                <div>
-                    <label class="block text-lg font-semibold text-gray-700 mb-4">
-                        <i class="fas fa-smile mr-2 text-pink-500"></i>
-                        오늘의 기분을 선택해주세요
-                    </label>
-                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
-                        <label class="emotion-option cursor-pointer">
-                            <input type="radio" name="emotion" value="😊" class="hidden">
-                            <div class="emotion-btn flex flex-col items-center p-4 rounded-xl border-2 border-gray-200 hover:border-pink-300 hover:bg-emotion-pink transition-all duration-300">
-                                <div class="text-4xl mb-2">😊</div>
-                                <span class="text-sm font-medium text-gray-700">기쁨</span>
-                            </div>
-                        </label>
-                        <label class="emotion-option cursor-pointer">
-                            <input type="radio" name="emotion" value="😢" class="hidden">
-                            <div class="emotion-btn flex flex-col items-center p-4 rounded-xl border-2 border-gray-200 hover:border-blue-300 hover:bg-emotion-blue transition-all duration-300">
-                                <div class="text-4xl mb-2">😢</div>
-                                <span class="text-sm font-medium text-gray-700">슬픔</span>
-                            </div>
-                        </label>
-                        <label class="emotion-option cursor-pointer">
-                            <input type="radio" name="emotion" value="😠" class="hidden">
-                            <div class="emotion-btn flex flex-col items-center p-4 rounded-xl border-2 border-gray-200 hover:border-red-300 hover:bg-red-50 transition-all duration-300">
-                                <div class="text-4xl mb-2">😠</div>
-                                <span class="text-sm font-medium text-gray-700">화남</span>
-                            </div>
-                        </label>
-                        <label class="emotion-option cursor-pointer">
-                            <input type="radio" name="emotion" value="😟" class="hidden">
-                            <div class="emotion-btn flex flex-col items-center p-4 rounded-xl border-2 border-gray-200 hover:border-yellow-300 hover:bg-emotion-yellow transition-all duration-300">
-                                <div class="text-4xl mb-2">😟</div>
-                                <span class="text-sm font-medium text-gray-700">걱정</span>
-                            </div>
-                        </label>
-                        <label class="emotion-option cursor-pointer">
-                            <input type="radio" name="emotion" value="😌" class="hidden">
-                            <div class="emotion-btn flex flex-col items-center p-4 rounded-xl border-2 border-gray-200 hover:border-green-300 hover:bg-emotion-green transition-all duration-300">
-                                <div class="text-4xl mb-2">😌</div>
-                                <span class="text-sm font-medium text-gray-700">평온</span>
-                            </div>
-                        </label>
+        <section class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+            <h2 class="text-sm font-semibold text-slate-900 mb-5">새 이야기 작성</h2>
+            <form action="/save-diary" method="post" id="diaryForm" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="author" class="block text-xs font-medium text-slate-700 mb-1.5">작성자 (닉네임)</label>
+                        <input type="text" id="author" name="author" required
+                               class="w-full h-10 px-3 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors"
+                               placeholder="닉네임을 입력하세요">
+                    </div>
+                    <div>
+                        <label for="title" class="block text-xs font-medium text-slate-700 mb-1.5">제목</label>
+                        <input type="text" id="title" name="title" required
+                               class="w-full h-10 px-3 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors"
+                               placeholder="이야기 제목을 입력하세요">
                     </div>
                 </div>
 
                 <div>
-                    <label for="title" class="block text-lg font-semibold text-gray-700 mb-3">
-                        <i class="fas fa-pen mr-2 text-pink-500"></i>
-                        제목
-                    </label>
-                    <input type="text" id="title" name="title" required
-                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all duration-300"
-                           placeholder="당신의 이야기 제목을 입력해주세요">
-                </div>
-                
-                <div>
-                    <label for="content" class="block text-lg font-semibold text-gray-700 mb-3">
-                        <i class="fas fa-heart mr-2 text-pink-500"></i>
-                        오늘의 이야기
-                    </label>
-                    <textarea id="content" name="content" rows="6" required
-                              class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all duration-300 resize-none"
-                              placeholder="오늘 하루 있었던 일들이나 느낀 감정을 자유롭게 적어보세요. 다른 사람들과 공유하고 싶은 이야기를 들려주세요..."></textarea>
+                    <label class="block text-xs font-medium text-slate-700 mb-2">오늘의 기분</label>
+                    <div class="grid grid-cols-5 gap-2.5">
+                        {% for emoji, label in [('😊', '기쁨'), ('😢', '슬픔'), ('😠', '화남'), ('😟', '걱정'), ('😌', '평온')] %}
+                        <label class="emotion-option cursor-pointer">
+                            <input type="radio" name="emotion" value="{{ emoji }}" class="hidden">
+                            <div class="emotion-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-slate-50 transition-colors">
+                                <span class="text-xl mb-1">{{ emoji }}</span>
+                                <span class="text-xs text-slate-600">{{ label }}</span>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
                 </div>
 
-                <div class="flex justify-center">
-                    <button type="submit" 
-                            class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold text-lg hover:from-pink-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
-                        <i class="fas fa-share mr-2"></i>
+                <div>
+                    <label for="content" class="block text-xs font-medium text-slate-700 mb-1.5">오늘의 이야기</label>
+                    <textarea id="content" name="content" rows="4" required
+                              class="w-full p-3 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors resize-none"
+                              placeholder="오늘 하루 있었던 일이나 감정을 자유롭게 적어보세요."></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit"
+                            class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
                         이야기 공유하기
                     </button>
                 </div>
             </form>
-        </div>
+        </section>
 
-        <!-- Entries Board -->
-        <div class="mb-8">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-                <i class="fas fa-comments mr-2 text-pink-500"></i>
-                모두의 감정 이야기
-            </h3>
-            
+        <!-- Entries Grid -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-semibold text-slate-900">공유된 이야기</h2>
+                <span class="text-xs text-slate-500 tabular-nums">{{ total_entries }}개</span>
+            </div>
+
             {% if all_entries %}
-                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {% for entry in all_entries %}
-                    <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-                        <!-- Card Header -->
-                        <div class="px-6 py-4 bg-gradient-to-r from-pink-50 to-purple-50 border-b border-gray-100">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
-                                        <span class="text-white font-semibold text-sm">{{ entry.author[0].upper() }}</span>
-                                    </div>
-                                    <div>
-                                        <p class="font-semibold text-gray-800">{{ entry.author }}</p>
-                                        <p class="text-xs text-gray-500">{{ entry.date }}</p>
-                                    </div>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {% for entry in all_entries %}
+                <article class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-full bg-slate-100 border border-[#E2E8F0] flex items-center justify-center text-xs font-semibold text-slate-700 shrink-0">
+                                    {{ entry.author[0].upper() }}
                                 </div>
-                                <div class="text-3xl">{{ entry.emotion }}</div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-medium text-slate-900 truncate">{{ entry.author }}</p>
+                                    <p class="text-xs text-slate-500 tabular-nums">{{ entry.date }}</p>
+                                </div>
                             </div>
+                            <span class="text-xl shrink-0">{{ entry.emotion }}</span>
                         </div>
-                        
-                        <!-- Card Body -->
-                        <div class="px-6 py-4">
-                            <h4 class="font-bold text-lg text-gray-800 mb-3 line-clamp-2">{{ entry.title }}</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">
-                                {% if entry.content|length > 120 %}
-                                    {{ entry.content[:120] }}...
-                                {% else %}
-                                    {{ entry.content }}
-                                {% endif %}
-                            </p>
-                        </div>
-                        
-                        <!-- Card Footer -->
-                        <div class="px-6 py-3 bg-gray-50 border-t border-gray-100">
-                            <div class="flex items-center justify-between text-xs text-gray-500">
-                                <span>
-                                    <i class="fas fa-clock mr-1"></i>
-                                    {{ entry.created_at[:10] }}
-                                </span>
-                                <span class="flex items-center space-x-2">
-                                    <i class="fas fa-heart text-pink-400"></i>
-                                    <span>공감</span>
-                                </span>
-                            </div>
-                        </div>
+
+                        <h3 class="text-sm font-semibold text-slate-900 mb-1.5 line-clamp-2">{{ entry.title }}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            {% if entry.content|length > 120 %}
+                                {{ entry.content[:120] }}...
+                            {% else %}
+                                {{ entry.content }}
+                            {% endif %}
+                        </p>
                     </div>
-                    {% endfor %}
-                </div>
+
+                    <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-slate-400 tabular-nums">
+                        <span>{{ entry.created_at[:10] }}</span>
+                        <span class="inline-flex items-center gap-1 text-slate-500">
+                            <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                            공감
+                        </span>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
             {% else %}
-                <div class="text-center py-16 bg-white rounded-2xl shadow-lg">
-                    <div class="text-gray-400 mb-4">
-                        <i class="fas fa-comments text-6xl"></i>
-                    </div>
-                    <h4 class="text-xl font-semibold text-gray-600 mb-2">아직 공유된 이야기가 없어요</h4>
-                    <p class="text-gray-500">첫 번째 이야기를 공유하고 다른 사람들과 감정을 나눠보세요!</p>
-                </div>
+            <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-12 text-center">
+                <p class="text-sm font-medium text-slate-700">아직 공유된 이야기가 없습니다</p>
+                <p class="text-xs text-slate-500 mt-1">첫 번째 이야기를 작성해 보세요.</p>
+            </div>
             {% endif %}
-        </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="text-center py-8 text-gray-500 bg-white border-t border-gray-100">
-        <p>&copy; 2024 EmotLink. 모두의 감정이 연결되는 공간</p>
-        <p class="text-xs mt-2">서로의 감정을 존중하고 따뜻한 말로 소통해요 💕</p>
+    <footer class="border-t border-[#E2E8F0] bg-white py-5 text-center text-xs text-slate-400">
+        &copy; EmotLink. 감정을 기록하고 연결하는 공간
     </footer>
 
     <script>
-        // Emotion selection
+        if (window.lucide) lucide.createIcons();
+
         document.querySelectorAll('.emotion-option').forEach(option => {
             option.addEventListener('click', function() {
-                // Remove active class from all buttons
                 document.querySelectorAll('.emotion-btn').forEach(btn => {
-                    btn.classList.remove('ring-2', 'ring-pink-400', 'bg-pink-50', 'border-pink-400');
-                    btn.classList.add('border-gray-200');
+                    btn.classList.remove('border-[#6366F1]', 'bg-slate-50', 'ring-1', 'ring-[#6366F1]');
+                    btn.classList.add('border-[#E2E8F0]', 'bg-white');
                 });
-                
-                // Add active class to clicked button
+
                 const btn = this.querySelector('.emotion-btn');
-                btn.classList.remove('border-gray-200');
-                btn.classList.add('ring-2', 'ring-pink-400', 'bg-pink-50', 'border-pink-400');
-                
-                // Check the radio button
+                btn.classList.remove('border-[#E2E8F0]', 'bg-white');
+                btn.classList.add('border-[#6366F1]', 'bg-slate-50', 'ring-1', 'ring-[#6366F1]');
                 this.querySelector('input[type="radio"]').checked = true;
             });
         });
 
-        // Form submission validation
         document.getElementById('diaryForm').addEventListener('submit', function(e) {
             const author = document.getElementById('author').value;
             const title = document.getElementById('title').value;
             const content = document.getElementById('content').value;
             const emotion = document.querySelector('input[name="emotion"]:checked');
-            
+
             if (!author.trim()) {
                 e.preventDefault();
                 alert('닉네임을 입력해주세요!');
                 return;
             }
-            
             if (!title.trim() || !content.trim()) {
                 e.preventDefault();
                 alert('제목과 내용을 모두 입력해주세요!');
                 return;
             }
-            
             if (!emotion) {
                 e.preventDefault();
                 alert('오늘의 기분을 선택해주세요!');
                 return;
             }
         });
-
-        // Auto-scroll to form after page load (for better UX)
-        window.addEventListener('load', function() {
-            // If there are entries, scroll to show both form and entries
-            if ({{ total_entries }} > 0) {
-                document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
     </script>
 </body>
-</html> 
+</html>

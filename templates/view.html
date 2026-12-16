@@ -1,68 +1,72 @@
 {% extends "base.html" %}
 
-{% block title %}모두의 일기장 - EmotLink{% endblock %}
+{% block title %}일기 기록 - EmotLink{% endblock %}
 
 {% block content %}
-<!-- Header -->
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
     <div>
-        <h2 class="text-3xl font-bold text-gray-800">모두의 이야기</h2>
-        <p class="text-gray-500 mt-1">총 {{ total_entries }}개의 감정이 공유되고 있어요.</p>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">일기 기록</h1>
+        <p class="text-xs text-slate-500 mt-1">총 <span class="font-medium text-slate-700 tabular-nums">{{ total_entries }}</span>개의 감정 일기가 저장되어 있습니다.</p>
     </div>
-    <a href="/write" class="mt-4 sm:mt-0 px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors">
-        <i class="fas fa-plus mr-2"></i>새 글 작성하기
+    <a href="/write"
+       class="h-9 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        새 일기 작성
     </a>
 </div>
 
 <!-- Diary Entry List -->
-<div class="space-y-6">
-    {% if all_entries %}
+{% if all_entries %}
+<div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
+        <span class="text-xs font-medium text-slate-500">전체 기록</span>
+        <span class="text-xs text-slate-400 tabular-nums">{{ total_entries }}건</span>
+    </div>
+
+    <div class="divide-y divide-[#E2E8F0]">
         {% for entry in all_entries %}
-        <div class="bg-white rounded-xl shadow-md border border-gray-200 p-6 transition-transform transform hover:-translate-y-1 hover:shadow-lg">
-            <div class="flex items-start">
-                <!-- Emotion Emoji -->
-                <div class="text-4xl mr-5 mt-1">{{ entry.emotion }}</div>
-                
-                <div class="flex-grow">
-                    <!-- Card Header -->
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="text-xl font-bold text-gray-800">{{ entry.title }}</h3>
-                        <span class="text-sm text-gray-400 needs-formatting" data-timestamp="{{ entry.created_at }}"></span>
+        <article class="p-6 hover:bg-slate-50/60 transition-colors">
+            <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center text-xl shrink-0">
+                    {{ entry.emotion }}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                        <h2 class="text-sm font-semibold text-slate-900 truncate">{{ entry.title }}</h2>
+                        <span class="text-xs text-slate-400 tabular-nums shrink-0 needs-formatting" data-timestamp="{{ entry.created_at }}"></span>
                     </div>
-                    
-                    <!-- Author -->
-                    <p class="text-sm text-gray-600 mb-4">
-                        <span class="font-semibold">{{ current_user.name }}</span>님의 이야기
-                    </p>
-                    
-                    <!-- Content -->
-                    <p class="text-gray-700 leading-relaxed break-words">
-                        {{ entry.content }}
-                    </p>
+                    <p class="text-xs text-slate-500 mb-3">{{ current_user.name }}</p>
+                    <p class="text-sm text-slate-700 leading-relaxed break-words whitespace-pre-line">{{ entry.content }}</p>
                 </div>
             </div>
-        </div>
+        </article>
         {% endfor %}
-    {% else %}
-        <div class="text-center py-20 bg-white rounded-lg shadow-sm border border-gray-200">
-            <i class="fas fa-file-alt text-5xl text-gray-300 mb-4"></i>
-            <h3 class="text-2xl font-semibold text-gray-700">아직 작성된 이야기가 없어요</h3>
-            <p class="text-gray-500 mt-2 mb-6">첫 번째 감정 기록을 남겨보시겠어요?</p>
-            <a href="/write" class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors">
-                일기 쓰러 가기
-            </a>
-        </div>
-    {% endif %}
+    </div>
 </div>
+{% else %}
+<div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-12 text-center">
+    <div class="w-10 h-10 rounded-lg bg-slate-100 border border-[#E2E8F0] flex items-center justify-center text-slate-400 mx-auto mb-3">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+    </div>
+    <h2 class="text-sm font-semibold text-slate-900">아직 작성된 일기가 없습니다</h2>
+    <p class="text-xs text-slate-500 mt-1">AI와 대화하며 첫 번째 감정 기록을 남겨보세요.</p>
+    <div class="mt-5">
+        <a href="/write"
+           class="h-9 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
+            <i data-lucide="pen-line" class="w-4 h-4"></i>
+            일기 작성하기
+        </a>
+    </div>
+</div>
+{% endif %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
     function formatDateTime(timestamp) {
         if (!timestamp) return '알 수 없음';
-
         const date = new Date(timestamp);
-
         const formatter = new Intl.DateTimeFormat('ko-KR', {
             timeZone: 'Asia/Seoul',
             year: 'numeric',
@@ -71,70 +75,16 @@
             hour: '2-digit',
             minute: '2-digit',
             hour12: false
-        })
-
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-
+        });
         return formatter.format(date);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        // formats raw timestamp
         const dateElements = document.querySelectorAll('.needs-formatting');
         dateElements.forEach(span => {
             const rawTimestamp = span.dataset.timestamp;
-            const formattedDate = formatDateTime(rawTimestamp);
-            span.textContent = formattedDate;
+            span.textContent = formatDateTime(rawTimestamp);
         });
     });
-
-    // Add interaction feedback for heart/comment buttons
-    document.querySelectorAll('button').forEach(button => {
-        if (button.querySelector('.fa-heart') || button.querySelector('.fa-comment')) {
-            button.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                // Add animation
-                this.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    this.style.transform = 'scale(1)';
-                }, 100);
-                
-                // For now, just show a message
-                if (this.querySelector('.fa-heart')) {
-                    alert('공감 기능은 곧 추가될 예정입니다! 💕');
-                } else if (this.querySelector('.fa-comment')) {
-                    alert('댓글 기능은 곧 추가될 예정입니다! 💬');
-                }
-            });
-        }
-    });
-
-    // Infinite scroll preparation
-    let isLoading = false;
-    
-    function loadMoreEntries() {
-        if (isLoading) return;
-        isLoading = true;
-        
-        // This would fetch more entries via API
-        // For now, just a placeholder
-        console.log('Loading more entries...');
-        
-        setTimeout(() => {
-            isLoading = false;
-        }, 1000);
-    }
-
-    // Add scroll listener for infinite scroll
-    window.addEventListener('scroll', () => {
-        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 1000) {
-            loadMoreEntries();
-        }
-    });
 </script>
-{% endblock %} 
+{% endblock %}

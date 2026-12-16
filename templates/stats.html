@@ -1,102 +1,128 @@
 {% extends "base.html" %}
 
-{% block title %}감정 스코어 - EmotLink{% endblock %}
+{% block title %}감정 통계 - EmotLink{% endblock %}
 
-{% block extra_js %}
+{% block extra_head %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %}
 
 {% block content %}
-<main class="bg-gray-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-        <!-- Header -->
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10">
-            <div class="flex items-center space-x-4">
-                <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
-                    <i class="fas fa-chart-pie text-white text-3xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">감정 통계</h1>
-                    <p class="text-lg text-gray-500 mt-1">나의 감정 변화를 한눈에 살펴보세요.</p>
-                </div>
-            </div>
-            <div class="mt-4 sm:mt-0 text-right">
-                <p class="text-sm text-gray-500">총 일기 수</p>
-                <p class="text-2xl font-bold text-indigo-600">{{ stats.total_entries }}개</p>
+{% if stats.emotion_counts %}
+    {% set top_emotion = stats.emotion_counts.items()|max(attribute='1') %}
+{% else %}
+    {% set top_emotion = ('—', 0) %}
+{% endif %}
+
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">감정 통계</h1>
+        <p class="text-xs text-slate-500 mt-1">기록된 일기를 바탕으로 분석한 감정 변화 지표입니다.</p>
+    </div>
+    <a href="/write"
+       class="h-9 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
+        <i data-lucide="pen-line" class="w-4 h-4"></i>
+        새 일기 작성
+    </a>
+</div>
+
+<!-- Top 4-Column KPI Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">종합 마음 점수</span>
+            <i data-lucide="activity" class="w-4 h-4 text-[#6366F1]"></i>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold tracking-tight tabular-nums text-[#6366F1]">{{ "%.2f"|format(stats.average_score|default(0)) }}</span>
+            <span class="text-xs font-medium text-slate-400">/ 5.0</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">전체 감정 평균 점수</p>
+    </div>
+
+    <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">총 일기 수</span>
+            <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-2xl font-bold tracking-tight tabular-nums text-slate-900">{{ stats.total_entries|default(0) }}</span>
+            <span class="text-xs font-medium text-slate-400">개</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">분석에 반영된 기록</p>
+    </div>
+
+    <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">최다 감정</span>
+            <i data-lucide="smile" class="w-4 h-4 text-slate-400"></i>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-2xl font-bold tracking-tight text-slate-900">{{ top_emotion[0] }}</span>
+            <span class="text-xs font-medium text-slate-500 tabular-nums">{{ top_emotion[1] }}회</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">가장 자주 기록된 상태</p>
+    </div>
+
+    <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500">우울감 평균</span>
+            <i data-lucide="trending-down" class="w-4 h-4 text-slate-400"></i>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-2xl font-bold tracking-tight tabular-nums text-slate-900">{{ "%.1f"|format(stats.avg_depression|default(0)) }}</span>
+            <span class="text-xs font-medium text-slate-400">/ 100</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1.5">AI 세부 감정 지표</p>
+    </div>
+</section>
+
+<!-- Bottom Main Chart & Detailed Breakdown -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Distribution Chart -->
+    <div class="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-sm font-semibold text-slate-900">최근 감정 분포</h2>
+                <p class="text-xs text-slate-500 mt-0.5">감정별 기록 비중</p>
             </div>
         </div>
-
-        <!-- Main Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Left Column: Emotion Distribution & Scores -->
-            <div class="lg:col-span-2 space-y-8">
-                <!-- Emotion Distribution Chart -->
-                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-gray-100">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">최근 감정 분포</h3>
-                    <div class="relative h-80">
-                        <canvas id="emotionPieChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Detailed Emotion Scores -->
-                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 border border-gray-100">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">세부 감정 분석 (평균)</h3>
-                    <p class="text-gray-500 mb-6 -mt-4">AI가 분석한 나의 마음 속 깊은 감정들을 수치로 확인해보세요.</p>
-                    <div class="space-y-6">
-                        <!-- 우울감 -->
-                        <div class="group">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="font-bold text-lg text-blue-800">우울감</span>
-                                <span class="font-mono text-xl text-blue-600 bg-blue-100 px-2 py-0.5 rounded-md">{{ stats.avg_depression | round(1) }}</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden border border-gray-300 shadow-inner">
-                                <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-full rounded-full transition-all duration-500 ease-out" 
-                                     style="width: {{ stats.avg_depression }}%;">
-                                </div>
-                            </div>
-                        </div>
-                        <!-- 소외감 -->
-                        <div class="group">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="font-bold text-lg text-purple-800">소외감</span>
-                                <span class="font-mono text-xl text-purple-600 bg-purple-100 px-2 py-0.5 rounded-md">{{ stats.avg_isolation | round(1) }}</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden border border-gray-300 shadow-inner">
-                                <div class="bg-gradient-to-r from-purple-400 to-purple-600 h-full rounded-full transition-all duration-500 ease-out" 
-                                     style="width: {{ stats.avg_isolation }}%;">
-                                </div>
-                            </div>
-                        </div>
-                        <!-- 좌절감 -->
-                        <div class="group">
-                            <div class="flex justify-between items-center mb-1">
-                                <span class="font-bold text-lg text-red-800">좌절감</span>
-                                <span class="font-mono text-xl text-red-600 bg-red-100 px-2 py-0.5 rounded-md">{{ stats.avg_frustration | round(1) }}</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden border border-gray-300 shadow-inner">
-                                <div class="bg-gradient-to-r from-red-400 to-red-600 h-full rounded-full transition-all duration-500 ease-out" 
-                                     style="width: {{ stats.avg_frustration }}%;">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Column: Overall Score -->
-            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-6 sm:p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 text-white flex flex-col justify-center items-center text-center">
-                 <h3 class="text-2xl font-bold mb-4 opacity-80">종합 마음 점수</h3>
-                 <div class="relative">
-                    <p class="text-7xl font-black tracking-tighter">{{ stats.average_score | round(2) }}</p>
-                    <span class="absolute -right-8 top-1 text-2xl font-bold opacity-70">/ 5</span>
-                 </div>
-                 <p class="mt-4 opacity-80 max-w-xs">
-                     다양한 감정들을 종합하여 계산한 나의 평균 마음 상태 점수입니다.
-                 </p>
-            </div>
+        <div class="relative h-72">
+            <canvas id="emotionPieChart"></canvas>
         </div>
     </div>
 
+    <!-- Detailed Emotion Table / Bars -->
+    <div class="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
+        <div class="mb-6">
+            <h2 class="text-sm font-semibold text-slate-900">세부 감정 분석 (평균)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">AI가 분석한 항목별 평균 수치입니다.</p>
+        </div>
+
+        <div class="divide-y divide-[#E2E8F0]">
+            {% set metrics = [
+                ('우울감', stats.avg_depression|default(0)),
+                ('소외감', stats.avg_isolation|default(0)),
+                ('좌절감', stats.avg_frustration|default(0))
+            ] %}
+            {% for label, value in metrics %}
+            <div class="py-4 first:pt-0 last:pb-0">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-slate-900">{{ label }}</span>
+                    <span class="text-sm font-semibold tabular-nums text-slate-900">{{ "%.1f"|format(value) }}</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full {% if loop.first %}bg-[#6366F1]{% else %}bg-slate-400{% endif %} transition-all duration-300"
+                         style="width: {{ [value, 100]|min }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const ctx = document.getElementById('emotionPieChart');
@@ -106,59 +132,47 @@ document.addEventListener('DOMContentLoaded', () => {
     const labels = Object.keys(emotionData);
     const data = Object.values(emotionData);
 
-    const backgroundColors = {
-        '😊': 'rgba(76, 175, 80, 0.8)',  // 기쁨 (Green)
-        '😄': 'rgba(255, 235, 59, 0.8)', // 행복 (Yellow)
-        '😌': 'rgba(3, 169, 244, 0.8)',   // 평온 (Blue)
-        '🙏': 'rgba(255, 152, 0, 0.8)',  // 감사 (Orange)
-        '😟': 'rgba(156, 39, 176, 0.8)', // 걱정 (Purple)
-        '😰': 'rgba(121, 85, 72, 0.8)',  // 걱정 (Brown)
-        '😢': 'rgba(33, 150, 243, 0.8)',  // 슬픔 (Blue)
-        '😠': 'rgba(244, 67, 54, 0.8)',   // 화남 (Red)
-        '😔': 'rgba(96, 125, 139, 0.8)'  // 외로움 (Blue Grey)
-    };
+    const palette = ['#6366F1', '#334155', '#64748B', '#94A3B8', '#CBD5E1', '#475569', '#818CF8', '#1E293B'];
 
     new Chart(ctx, {
-        type: 'pie',
+        type: 'doughnut',
         data: {
             labels: labels,
             datasets: [{
                 label: '감정 분포',
                 data: data,
-                backgroundColor: labels.map(label => backgroundColors[label] || 'rgba(201, 203, 207, 0.8)'),
-                borderColor: 'rgba(255, 255, 255, 0.7)',
+                backgroundColor: labels.map((_, idx) => palette[idx % palette.length]),
+                borderColor: '#FFFFFF',
                 borderWidth: 2,
-                hoverOffset: 8
+                hoverOffset: 4
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '68%',
             plugins: {
                 legend: {
                     position: 'bottom',
                     labels: {
-                        color: '#4b5563',
-                        font: {
-                            size: 14,
-                            family: 'sans-serif'
-                        },
-                        padding: 20
+                        color: '#475569',
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        padding: 16,
+                        font: { size: 13 }
                     }
                 },
                 tooltip: {
-                    titleFont: { size: 16 },
-                    bodyFont: { size: 14 },
+                    backgroundColor: '#0F172A',
+                    titleColor: '#F8FAFC',
+                    bodyColor: '#E2E8F0',
+                    padding: 10,
+                    cornerRadius: 8,
                     callbacks: {
                         label: function(context) {
-                            let label = context.label || '';
-                            if (label) {
-                                label += ': ';
-                            }
-                            if (context.parsed !== null) {
-                                label += context.parsed + '회';
-                            }
-                            return label;
+                            const label = context.label || '';
+                            const value = context.parsed !== null ? context.parsed + '회' : '';
+                            return `${label}: ${value}`;
                         }
                     }
                 }
@@ -167,5 +181,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 </script>
-</main>
-{% endblock %} 
+{% endblock %}
