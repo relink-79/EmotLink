@@ -4,46 +4,46 @@
 
 {% block content %}
 <!-- Page Header -->
-<div class="mb-6">
-    <h1 class="text-2xl font-bold tracking-tight text-slate-900">설정</h1>
-    <p class="text-xs text-slate-500 mt-1">프로필, 알림 및 계정 보안 설정을 관리합니다.</p>
+<div class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">설정</h1>
+    <p class="text-sm text-slate-500 mt-1.5">프로필, 알림 및 계정 보안 설정을 관리합니다.</p>
 </div>
 
-<div class="space-y-6 max-w-2xl">
+<div class="space-y-6 max-w-3xl">
     <!-- Profile Settings -->
     <section class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
         <div class="pb-4 mb-5 border-b border-[#E2E8F0]">
-            <h2 class="text-sm font-semibold text-slate-900">프로필</h2>
-            <p class="text-xs text-slate-500 mt-0.5">서비스에 표시되는 기본 계정 정보입니다.</p>
+            <h2 class="text-base font-semibold text-slate-900">프로필</h2>
+            <p class="text-sm text-slate-500 mt-0.5">서비스에 표시되는 기본 계정 정보입니다.</p>
         </div>
 
         <div class="space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <label for="nickname" class="text-sm font-medium text-slate-900">닉네임</label>
-                    <p class="text-xs text-slate-500">대시보드와 일기에 표시되는 이름입니다.</p>
+                    <label for="nickname" class="text-[15px] font-medium text-slate-900">닉네임</label>
+                    <p class="text-xs text-slate-500 mt-0.5">대시보드와 일기에 표시되는 이름입니다.</p>
                 </div>
                 <input type="text" id="nickname" value="{{ current_user.name }}"
-                       class="w-full sm:w-64 h-10 px-3 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors">
+                       class="w-full sm:w-72 h-11 px-3.5 rounded-lg border border-[#E2E8F0] bg-white text-[15px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors">
             </div>
 
             <div class="flex items-center justify-between pt-4 border-t border-[#E2E8F0]">
                 <div>
-                    <span class="text-sm font-medium text-slate-900">계정 역할</span>
-                    <p class="text-xs text-slate-500">가입 시 선택한 계정 유형입니다.</p>
+                    <span class="text-[15px] font-medium text-slate-900">계정 역할</span>
+                    <p class="text-xs text-slate-500 mt-0.5">가입 시 선택한 계정 유형입니다.</p>
                 </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium text-slate-700">
+                <span class="inline-flex items-center px-3 py-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-sm font-medium text-slate-700">
                     {{ "EmotLinker" if current_user.account_type == 1 else "Emoter" }}
                 </span>
             </div>
 
-            <div id="profile-actions" class="flex items-center justify-end gap-2 pt-2 hidden">
+            <div id="profile-actions" class="flex items-center justify-end gap-2.5 pt-2 hidden">
                 <button id="cancel-nickname" type="button"
-                        class="h-9 px-3.5 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 text-xs font-medium hover:bg-slate-50 transition-colors">
+                        class="h-10 px-4 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
                     취소
                 </button>
                 <button id="save-nickname" type="button"
-                        class="h-9 px-4 rounded-lg bg-[#6366F1] text-white text-xs font-medium hover:bg-[#4F46E5] transition-colors">
+                        class="h-10 px-5 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
                     변경사항 저장
                 </button>
             </div>
@@ -53,15 +53,15 @@
     <!-- Notification Settings -->
     <section class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
         <div class="pb-4 mb-5 border-b border-[#E2E8F0]">
-            <h2 class="text-sm font-semibold text-slate-900">알림</h2>
-            <p class="text-xs text-slate-500 mt-0.5">수신할 알림 항목을 선택하세요.</p>
+            <h2 class="text-base font-semibold text-slate-900">알림</h2>
+            <p class="text-sm text-slate-500 mt-0.5">수신할 알림 항목을 선택하세요.</p>
         </div>
 
         <div class="space-y-4">
             <div class="flex items-center justify-between gap-4">
                 <div>
-                    <p class="text-sm font-medium text-slate-900">새로운 공감 알림</p>
-                    <p class="text-xs text-slate-500">내 기록에 공감이 등록되면 알림을 받습니다.</p>
+                    <p class="text-[15px] font-medium text-slate-900">새로운 공감 알림</p>
+                    <p class="text-xs text-slate-500 mt-0.5">내 기록에 공감이 등록되면 알림을 받습니다.</p>
                 </div>
                 <button type="button" role="switch" aria-checked="false"
                         class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30"
@@ -72,8 +72,8 @@
 
             <div class="flex items-center justify-between gap-4 pt-4 border-t border-[#E2E8F0]">
                 <div>
-                    <p class="text-sm font-medium text-slate-900">이벤트 및 업데이트 소식</p>
-                    <p class="text-xs text-slate-500">새로운 기능 및 공지사항을 받아봅니다.</p>
+                    <p class="text-[15px] font-medium text-slate-900">이벤트 및 업데이트 소식</p>
+                    <p class="text-xs text-slate-500 mt-0.5">새로운 기능 및 공지사항을 받아봅니다.</p>
                 </div>
                 <button type="button" role="switch" aria-checked="true"
                         class="toggle-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-[#6366F1] transition-colors focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30"
@@ -87,19 +87,19 @@
     <!-- Danger Zone -->
     <section class="bg-white border border-red-200 rounded-xl shadow-sm p-6">
         <div class="pb-4 mb-5 border-b border-[#E2E8F0]">
-            <h2 class="text-sm font-semibold text-red-600">위험 구역</h2>
-            <p class="text-xs text-slate-500 mt-0.5">계정 삭제는 되돌릴 수 없습니다.</p>
+            <h2 class="text-base font-semibold text-red-600">위험 구역</h2>
+            <p class="text-sm text-slate-500 mt-0.5">계정 삭제는 되돌릴 수 없습니다.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-sm text-slate-600 leading-relaxed">
                 계정을 영구적으로 삭제하면 저장된 기록과 연결 정보가 모두 제거됩니다.
             </p>
             <form action="/account/delete" method="post"
                   onsubmit="return confirm('정말로 탈퇴하시겠습니까? 이 작업은 되돌릴 수 없습니다.');"
                   class="shrink-0">
                 <button type="submit"
-                        class="h-9 px-4 rounded-lg border border-red-200 bg-white text-red-600 text-xs font-medium hover:bg-red-50 transition-colors">
+                        class="h-10 px-4 rounded-lg border border-red-200 bg-white text-red-600 text-sm font-medium hover:bg-red-50 transition-colors">
                     회원탈퇴
                 </button>
             </form>

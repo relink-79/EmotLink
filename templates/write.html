@@ -16,65 +16,65 @@
 
 {% block content %}
 <!-- Page Header -->
-<div class="mb-6">
-    <h1 class="text-2xl font-bold tracking-tight text-slate-900">일기 작성</h1>
-    <p class="text-xs text-slate-500 mt-1">AI와 대화를 나누며 오늘 하루의 감정과 사건을 정리할 수 있습니다.</p>
+<div class="mb-8">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">일기 작성</h1>
+    <p class="text-sm text-slate-500 mt-1.5">AI와 대화를 나누며 오늘 하루의 감정과 사건을 정리할 수 있습니다.</p>
 </div>
 
 <!-- Launcher Card -->
-<div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6 sm:p-10 max-w-2xl">
-    <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-lg bg-slate-100 border border-[#E2E8F0] flex items-center justify-center text-[#6366F1] shrink-0">
-            <i data-lucide="message-square-text" class="w-5 h-5"></i>
+<div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-8 sm:p-10 max-w-3xl">
+    <div class="flex items-start gap-5">
+        <div class="w-12 h-12 rounded-xl bg-slate-100 border border-[#E2E8F0] flex items-center justify-center text-[#6366F1] shrink-0">
+            <i data-lucide="message-square-text" class="w-6 h-6"></i>
         </div>
         <div class="flex-1">
-            <h2 class="text-base font-semibold text-slate-900">AI 대화형 감정 일기</h2>
-            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            <h2 class="text-lg font-semibold text-slate-900">AI 대화형 감정 일기</h2>
+            <p class="text-[15px] text-slate-600 mt-2 leading-relaxed">
                 텍스트 또는 음성으로 오늘 있었던 일을 들려주세요. 대화가 끝나면 내용과 감정을 자동으로 정리해 일기로 저장합니다.
             </p>
-            <div class="mt-6 flex flex-wrap items-center gap-3">
+            <div class="mt-7 flex flex-wrap items-center gap-3">
                 <button id="start-chat-btn" type="button"
-                        class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 transition-colors">
+                        class="h-11 px-6 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-[15px] font-medium hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 transition-colors">
                     <i data-lucide="pen-line" class="w-4 h-4"></i>
                     일기만들기
                 </button>
                 <a href="/view"
-                   class="h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
+                   class="h-11 px-5 inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 text-[15px] font-medium hover:bg-slate-50 transition-colors">
                     이전 일기 보기
                 </a>
             </div>
         </div>
     </div>
 
-    <div class="mt-8 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="mt-8 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div>
-            <p class="text-xs font-medium text-slate-900">음성 입력 지원</p>
-            <p class="text-xs text-slate-500 mt-0.5">마이크로 말하면 텍스트로 변환됩니다.</p>
+            <p class="text-sm font-medium text-slate-900">음성 입력 지원</p>
+            <p class="text-xs text-slate-500 mt-1">마이크로 말하면 텍스트로 변환됩니다.</p>
         </div>
         <div>
-            <p class="text-xs font-medium text-slate-900">모델 선택 가능</p>
-            <p class="text-xs text-slate-500 mt-0.5">Solar Pro 또는 Qwen3 Tunning 지원</p>
+            <p class="text-sm font-medium text-slate-900">모델 선택 가능</p>
+            <p class="text-xs text-slate-500 mt-1">Solar Pro 또는 Qwen3 Tunning 지원</p>
         </div>
         <div>
-            <p class="text-xs font-medium text-slate-900">자동 감정 분석</p>
-            <p class="text-xs text-slate-500 mt-0.5">완료 시 감정 지표가 자동 기록됩니다.</p>
+            <p class="text-sm font-medium text-slate-900">자동 감정 분석</p>
+            <p class="text-xs text-slate-500 mt-1">완료 시 감정 지표가 자동 기록됩니다.</p>
         </div>
     </div>
 </div>
 
 <!-- Chat Modal (shadcn Dialog style) -->
 <div id="chat-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center hidden z-50 p-4">
-    <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm w-full max-w-xl h-[75vh] flex flex-col overflow-hidden">
+    <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm w-full max-w-2xl h-[78vh] flex flex-col overflow-hidden">
         <!-- Modal Header -->
         <div class="px-6 py-4 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div>
-                <h3 class="text-sm font-semibold text-slate-900">AI와 대화하며 일기 쓰기</h3>
+                <h3 class="text-base font-semibold text-slate-900">AI와 대화하며 일기 쓰기</h3>
                 <p class="text-xs text-slate-500 mt-0.5">대화가 종료되면 일기가 자동 저장됩니다.</p>
             </div>
 
             <div class="flex items-center gap-3">
                 <!-- Model Selector -->
-                <div class="inline-flex items-center gap-3 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs">
+                <div class="inline-flex items-center gap-3 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-xs">
                     <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-700">
                         <input type="radio" name="chat-model" value="solar-pro" class="text-[#6366F1] focus:ring-[#6366F1]" checked>
                         <span>Solar Pro</span>
@@ -91,7 +91,7 @@
                 </div>
 
                 <button id="close-chat-btn" type="button"
-                        class="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                        class="p-2 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
                         aria-label="닫기">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -99,24 +99,24 @@
         </div>
 
         <!-- Messages -->
-        <div id="chat-messages" class="flex-1 overflow-y-auto px-6 py-5 bg-[#F8FAFC] space-y-3">
+        <div id="chat-messages" class="flex-1 overflow-y-auto px-6 py-5 bg-[#F8FAFC] space-y-3.5">
             <!-- Messages appended dynamically -->
         </div>
 
         <!-- Input Bar -->
         <div class="px-6 py-4 bg-white border-t border-[#E2E8F0] shrink-0">
-            <form id="chat-form" class="flex items-center gap-2">
+            <form id="chat-form" class="flex items-center gap-2.5">
                 <input type="text" id="chat-input" placeholder="메시지를 입력하세요..." autocomplete="off"
-                       class="flex-1 h-10 px-3.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors">
+                       class="flex-1 h-11 px-4 rounded-lg border border-[#E2E8F0] bg-white text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors">
                 <button type="button" id="voice-recognition-btn"
-                        class="h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
+                        class="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 transition-colors"
                         title="음성 입력" aria-label="음성 입력">
-                    <i data-lucide="mic" class="w-4 h-4"></i>
+                    <i data-lucide="mic" class="w-[18px] h-[18px]"></i>
                 </button>
                 <button type="submit" id="chat-submit-btn"
-                        class="h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-lg bg-[#6366F1] text-white hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 transition-colors"
+                        class="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-lg bg-[#6366F1] text-white hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 transition-colors"
                         title="전송" aria-label="전송">
-                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <i data-lucide="send" class="w-[18px] h-[18px]"></i>
                 </button>
             </form>
         </div>
@@ -213,7 +213,7 @@
             messageContainer.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
             const bubble = document.createElement('div');
             bubble.textContent = text;
-            let bubbleClasses = 'max-w-[78%] px-3.5 py-2.5 rounded-xl text-sm leading-relaxed break-words';
+            let bubbleClasses = 'max-w-[78%] px-4 py-3 rounded-xl text-[15px] leading-relaxed break-words';
             if (sender === 'user') {
                 bubbleClasses += ' bg-[#6366F1] text-white';
             } else {

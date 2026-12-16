@@ -4,13 +4,13 @@
 
 {% block content %}
 <!-- Page Header -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
     <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900">일기 기록</h1>
-        <p class="text-xs text-slate-500 mt-1">총 <span class="font-medium text-slate-700 tabular-nums">{{ total_entries }}</span>개의 감정 일기가 저장되어 있습니다.</p>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">일기 기록</h1>
+        <p class="text-sm text-slate-500 mt-1.5">총 <span class="font-semibold text-slate-700 tabular-nums">{{ total_entries }}</span>개의 감정 일기가 저장되어 있습니다.</p>
     </div>
     <a href="/write"
-       class="h-9 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
+       class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
         <i data-lucide="plus" class="w-4 h-4"></i>
         새 일기 작성
     </a>
@@ -20,24 +20,24 @@
 {% if all_entries %}
 <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm overflow-hidden">
     <div class="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
-        <span class="text-xs font-medium text-slate-500">전체 기록</span>
-        <span class="text-xs text-slate-400 tabular-nums">{{ total_entries }}건</span>
+        <span class="text-sm font-medium text-slate-600">전체 기록</span>
+        <span class="text-sm text-slate-400 tabular-nums">{{ total_entries }}건</span>
     </div>
 
     <div class="divide-y divide-[#E2E8F0]">
         {% for entry in all_entries %}
         <article class="p-6 hover:bg-slate-50/60 transition-colors">
             <div class="flex items-start gap-4">
-                <div class="w-10 h-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center text-xl shrink-0">
+                <div class="w-12 h-12 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center text-2xl shrink-0">
                     {{ entry.emotion }}
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
-                        <h2 class="text-sm font-semibold text-slate-900 truncate">{{ entry.title }}</h2>
+                        <h2 class="text-base font-semibold text-slate-900 truncate">{{ entry.title }}</h2>
                         <span class="text-xs text-slate-400 tabular-nums shrink-0 needs-formatting" data-timestamp="{{ entry.created_at }}"></span>
                     </div>
                     <p class="text-xs text-slate-500 mb-3">{{ current_user.name }}</p>
-                    <p class="text-sm text-slate-700 leading-relaxed break-words whitespace-pre-line">{{ entry.content }}</p>
+                    <p class="text-[15px] text-slate-700 leading-relaxed break-words whitespace-pre-line">{{ entry.content }}</p>
                 </div>
             </div>
         </article>

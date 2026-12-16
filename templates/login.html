@@ -10,21 +10,21 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased min-h-screen flex items-center justify-center px-4 py-12">
-    <div class="w-full max-w-sm">
+    <div class="w-full max-w-md">
         <!-- Brand -->
-        <div class="flex flex-col items-center text-center mb-6">
-            <div class="w-10 h-10 rounded-xl bg-[#6366F1] flex items-center justify-center text-white mb-3">
-                <i data-lucide="link-2" class="w-5 h-5"></i>
+        <div class="flex flex-col items-center text-center mb-7">
+            <div class="w-12 h-12 rounded-xl bg-[#6366F1] flex items-center justify-center text-white mb-3.5">
+                <i data-lucide="link-2" class="w-6 h-6"></i>
             </div>
-            <h1 class="text-xl font-bold tracking-tight text-slate-900">EmotLink</h1>
-            <p class="text-xs text-slate-500 mt-1">감정을 기록하고 연결하는 공간</p>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">EmotLink</h1>
+            <p class="text-sm text-slate-500 mt-1">감정을 기록하고 연결하는 공간</p>
         </div>
 
         <!-- Card -->
-        <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
-            <div class="mb-5">
-                <h2 class="text-base font-semibold text-slate-900">로그인</h2>
-                <p class="text-xs text-slate-500 mt-0.5">계정 정보를 입력해 시작하세요.</p>
+        <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-8">
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold text-slate-900">로그인</h2>
+                <p class="text-sm text-slate-500 mt-1">계정 정보를 입력해 시작하세요.</p>
             </div>
 
             {% if error %}
@@ -41,36 +41,36 @@
             </div>
             {% endif %}
 
-            <form action="/login" method="post" class="space-y-4">
+            <form action="/login" method="post" class="space-y-5">
                 <div>
-                    <label for="id" class="block text-xs font-medium text-slate-700 mb-1.5">아이디</label>
+                    <label for="id" class="block text-sm font-medium text-slate-700 mb-1.5">아이디</label>
                     <input type="text" id="id" name="id" required
-                           class="w-full h-10 px-3 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors"
+                           class="w-full h-11 px-3.5 rounded-lg border border-[#E2E8F0] bg-white text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors"
                            placeholder="아이디를 입력하세요"
                            value={% if success %}"{{ email }}"{% else %}""{% endif %}>
                 </div>
 
                 <div>
-                    <label for="password" class="block text-xs font-medium text-slate-700 mb-1.5">비밀번호</label>
+                    <label for="password" class="block text-sm font-medium text-slate-700 mb-1.5">비밀번호</label>
                     <input type="password" id="password" name="password" required
-                           class="w-full h-10 px-3 rounded-lg border border-[#E2E8F0] bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors"
+                           class="w-full h-11 px-3.5 rounded-lg border border-[#E2E8F0] bg-white text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366F1]/20 focus:border-[#6366F1] transition-colors"
                            placeholder="비밀번호를 입력하세요">
                 </div>
 
                 <div class="flex items-center">
                     <input type="checkbox" id="remember" name="remember" value="true"
                            class="h-4 w-4 rounded border-slate-300 text-[#6366F1] focus:ring-[#6366F1]">
-                    <label for="remember" class="ml-2 text-xs text-slate-600 select-none">로그인 유지</label>
+                    <label for="remember" class="ml-2 text-sm text-slate-600 select-none">로그인 유지</label>
                 </div>
 
                 <button type="submit"
-                        class="w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 transition-colors">
+                        class="w-full h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-[15px] font-medium hover:bg-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/30 transition-colors">
                     로그인
                 </button>
             </form>
 
-            <div class="mt-5 pt-5 border-t border-[#E2E8F0] text-center">
-                <p class="text-xs text-slate-500">
+            <div class="mt-6 pt-6 border-t border-[#E2E8F0] text-center">
+                <p class="text-sm text-slate-500">
                     아직 계정이 없으신가요?
                     <a href="/signup" class="font-medium text-[#6366F1] hover:text-[#4F46E5] transition-colors ml-1">회원가입</a>
                 </p>

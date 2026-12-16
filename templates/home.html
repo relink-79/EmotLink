@@ -15,19 +15,19 @@
 {% endif %}
 
 <!-- Page Header -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
     <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900">대시보드</h1>
-        <p class="text-xs text-slate-500 mt-1">{{ current_user.name }}님의 최근 감정 기록과 주요 지표를 요약합니다.</p>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">대시보드</h1>
+        <p class="text-sm text-slate-500 mt-1.5">{{ current_user.name }}님의 최근 감정 기록과 주요 지표를 요약합니다.</p>
     </div>
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-3">
         <a href="/view"
-           class="h-9 px-3.5 inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
+           class="h-10 px-4 inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
             <i data-lucide="book-open" class="w-4 h-4 text-slate-500"></i>
             일기 기록
         </a>
         <a href="/write"
-           class="h-9 px-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
+           class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#6366F1] text-white text-sm font-medium hover:bg-[#4F46E5] transition-colors">
             <i data-lucide="pen-line" class="w-4 h-4"></i>
             일기 작성
         </a>
@@ -35,57 +35,57 @@
 </div>
 
 <!-- Top 4-Column KPI Grid -->
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" aria-label="핵심 지표">
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" aria-label="핵심 지표">
     <!-- KPI 1: Primary Metric (Indigo-500) -->
     <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
         <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500">평균 마음 점수</span>
-            <i data-lucide="activity" class="w-4 h-4 text-[#6366F1]"></i>
+            <span class="text-sm font-medium text-slate-500">평균 마음 점수</span>
+            <i data-lucide="activity" class="w-5 h-5 text-[#6366F1]"></i>
         </div>
-        <div class="mt-3 flex items-baseline gap-1.5">
-            <span class="text-2xl font-bold tracking-tight tabular-nums text-[#6366F1]">{{ "%.2f"|format(stats.average_score|default(0)) }}</span>
-            <span class="text-xs font-medium text-slate-400">/ 5.0</span>
+        <div class="mt-4 flex items-baseline gap-1.5">
+            <span class="text-3xl font-bold tracking-tight tabular-nums text-[#6366F1]">{{ "%.2f"|format(stats.average_score|default(0)) }}</span>
+            <span class="text-sm font-medium text-slate-400">/ 5.0</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5">전체 기록 기반 종합 지수</p>
+        <p class="text-xs text-slate-500 mt-2">전체 기록 기반 종합 지수</p>
     </div>
 
     <!-- KPI 2: Total Entries -->
     <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
         <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500">총 일기 기록</span>
-            <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
+            <span class="text-sm font-medium text-slate-500">총 일기 기록</span>
+            <i data-lucide="file-text" class="w-5 h-5 text-slate-400"></i>
         </div>
-        <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-2xl font-bold tracking-tight tabular-nums text-slate-900">{{ stats.total_entries|default(0) }}</span>
-            <span class="text-xs font-medium text-slate-400">건</span>
+        <div class="mt-4 flex items-baseline gap-1">
+            <span class="text-3xl font-bold tracking-tight tabular-nums text-slate-900">{{ stats.total_entries|default(0) }}</span>
+            <span class="text-sm font-medium text-slate-400">건</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5">누적 저장된 감정 일기</p>
+        <p class="text-xs text-slate-500 mt-2">누적 저장된 감정 일기</p>
     </div>
 
     <!-- KPI 3: Most Frequent Emotion -->
     <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
         <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500">가장 많은 감정</span>
-            <i data-lucide="smile" class="w-4 h-4 text-slate-400"></i>
+            <span class="text-sm font-medium text-slate-500">가장 많은 감정</span>
+            <i data-lucide="smile" class="w-5 h-5 text-slate-400"></i>
         </div>
-        <div class="mt-3 flex items-baseline gap-2">
-            <span class="text-2xl font-bold tracking-tight text-slate-900">{{ top_emotion[0] }}</span>
-            <span class="text-xs font-medium text-slate-500 tabular-nums">{{ top_emotion[1] }}회</span>
+        <div class="mt-4 flex items-baseline gap-2">
+            <span class="text-3xl font-bold tracking-tight text-slate-900">{{ top_emotion[0] }}</span>
+            <span class="text-sm font-medium text-slate-500 tabular-nums">{{ top_emotion[1] }}회</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5">최다 빈도 감정 태그</p>
+        <p class="text-xs text-slate-500 mt-2">최다 빈도 감정 태그</p>
     </div>
 
     <!-- KPI 4: Average Emotional Load -->
     <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6">
         <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500">세부 감정 평균</span>
-            <i data-lucide="gauge" class="w-4 h-4 text-slate-400"></i>
+            <span class="text-sm font-medium text-slate-500">세부 감정 평균</span>
+            <i data-lucide="gauge" class="w-5 h-5 text-slate-400"></i>
         </div>
-        <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-2xl font-bold tracking-tight tabular-nums text-slate-900">{{ "%.1f"|format(avg_burden) }}</span>
-            <span class="text-xs font-medium text-slate-400">/ 100</span>
+        <div class="mt-4 flex items-baseline gap-1">
+            <span class="text-3xl font-bold tracking-tight tabular-nums text-slate-900">{{ "%.1f"|format(avg_burden) }}</span>
+            <span class="text-sm font-medium text-slate-400">/ 100</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5">우울 · 소외 · 좌절 평균치</p>
+        <p class="text-xs text-slate-500 mt-2">우울 · 소외 · 좌절 평균치</p>
     </div>
 </section>
 
@@ -95,14 +95,14 @@
     <div class="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6 flex flex-col">
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h2 class="text-sm font-semibold text-slate-900">감정 분포</h2>
-                <p class="text-xs text-slate-500 mt-0.5">기록된 일기의 감정별 빈도 현황</p>
+                <h2 class="text-base font-semibold text-slate-900">감정 분포</h2>
+                <p class="text-sm text-slate-500 mt-0.5">기록된 일기의 감정별 빈도 현황</p>
             </div>
-            <span class="text-xs text-slate-500 tabular-nums">총 {{ stats.total_entries|default(0) }}건</span>
+            <span class="text-sm text-slate-500 tabular-nums">총 {{ stats.total_entries|default(0) }}건</span>
         </div>
 
         {% if stats.emotion_counts and stats.emotion_counts|length > 0 %}
-        <div class="relative h-64 w-full">
+        <div class="relative h-72 w-full">
             <canvas id="homeEmotionChart"></canvas>
         </div>
         {% else %}
@@ -121,11 +121,11 @@
     <div class="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl shadow-sm p-6 flex flex-col justify-between">
         <div>
             <div class="mb-6">
-                <h2 class="text-sm font-semibold text-slate-900">세부 감정 지표</h2>
-                <p class="text-xs text-slate-500 mt-0.5">AI 분석 기준 항목별 평균 수치 (0–100)</p>
+                <h2 class="text-base font-semibold text-slate-900">세부 감정 지표</h2>
+                <p class="text-sm text-slate-500 mt-0.5">AI 분석 기준 항목별 평균 수치 (0–100)</p>
             </div>
 
-            <div class="space-y-5">
+            <div class="space-y-6">
                 {% set metrics = [
                     ('우울감', stats.avg_depression|default(0), '기분 저하 및 무기력 지표'),
                     ('소외감', stats.avg_isolation|default(0), '단절감 및 외로움 지표'),
@@ -133,14 +133,14 @@
                 ] %}
                 {% for label, value, desc in metrics %}
                 <div>
-                    <div class="flex items-baseline justify-between mb-1.5">
+                    <div class="flex items-baseline justify-between mb-2">
                         <div>
-                            <span class="text-sm font-medium text-slate-900">{{ label }}</span>
+                            <span class="text-[15px] font-medium text-slate-900">{{ label }}</span>
                             <span class="text-xs text-slate-400 ml-2 hidden sm:inline">{{ desc }}</span>
                         </div>
-                        <span class="text-sm font-semibold tabular-nums text-slate-900">{{ "%.1f"|format(value) }}</span>
+                        <span class="text-[15px] font-semibold tabular-nums text-slate-900">{{ "%.1f"|format(value) }}</span>
                     </div>
-                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                         <div class="h-full rounded-full {% if loop.first %}bg-[#6366F1]{% else %}bg-slate-400{% endif %} transition-all duration-300"
                              style="width: {{ [value, 100]|min }}%;"></div>
                     </div>
@@ -149,11 +149,11 @@
             </div>
         </div>
 
-        <div class="mt-6 pt-5 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-slate-500">
+        <div class="mt-6 pt-5 border-t border-[#E2E8F0] flex items-center justify-between text-sm text-slate-500">
             <span>AI 대화 기록 기반 자동 집계</span>
             <a href="/view" class="font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1 transition-colors">
                 전체 보기
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
         </div>
     </div>
